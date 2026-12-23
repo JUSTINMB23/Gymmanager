@@ -47,4 +47,11 @@ public class Gym
     public int CheckInsToday() =>
         _members.SelectMany(m => m.CheckIns)
             .Count(c => c.Time.Date == DateTime.Today);
+    internal Member AddExisting(int id, string name, string phone, MembershipPlan plan)
+    {
+        var member = new Member(id, name, phone, plan);
+        _members.Add(member);
+        _nextId = Math.Max(_nextId, id + 1);
+        return member;
+    }
 }

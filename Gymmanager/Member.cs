@@ -47,4 +47,10 @@ public class Member : Person
         _checkIns.Add(checkIn);
         return checkIn;
     }
+internal void Restore(DateTime paidUntil, IEnumerable<Payment> payments, IEnumerable<CheckIn> checkIns)
+{
+    PaidUntil = paidUntil;
+    _payments.AddRange(payments);
+    _checkIns.AddRange(checkIns);
+}
 }

@@ -1,7 +1,8 @@
 ﻿using Gymmanager;
 
-var gym = new Gym("FitZone");
-SeedDemoData();
+IGymStorage storage = new JsonGymStorage("gym-data.json");
+var gym = storage.Load() ?? new Gym("FitZone");
+if (gym.Members.Count == 0) SeedDemoData();
 
 Console.WriteLine($"=== {gym.Name} Gym Manager ===");
 Console.WriteLine("by Justin Mbiza (79050)");
@@ -19,6 +20,7 @@ while (running)
     Console.WriteLine("7. Show expiring memberships");
     Console.WriteLine("8. Remove member");
     Console.WriteLine("9. Reports");
+    Console.WriteLine("10. Save data");
     Console.WriteLine("0. Exit");
     Console.Write("Choose: ");
 
@@ -38,7 +40,8 @@ while (running)
             case "7": ShowExpiring(); break;
             case "8": RemoveMember(); break;
             case "9": ShowReports(); break;
-            case "0": running = false; break;
+            case "10": storage.Save(gym); Console.WriteLine("Data saved."); break;
+            case "0": storage.Save(gym); Console.WriteLine("Data saved."); running = false; break;
             default: Console.WriteLine("Unknown option, try again."); break;
         }
     }
